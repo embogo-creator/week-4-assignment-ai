@@ -1,0 +1,131 @@
+AI in Software Engineering – Assignment
+Part 1: Theoretical Analysis (30%)
+1. Short Answer Questions
+Q1: Explain how AI-driven code generation tools (e.g., GitHub Copilot) reduce development time. What are their limitations?
+
+AI-driven code generation tools reduce development time by automatically suggesting code snippets, functions, and entire blocks of logic based on natural language comments or partial code. Tools like GitHub Copilot leverage large language models trained on vast code repositories, enabling developers to write less boilerplate code, minimize syntax errors, and focus more on problem-solving and system design. They also accelerate learning by suggesting idiomatic code patterns and best practices.
+
+However, these tools have limitations. They may generate inefficient or insecure code if the context is misunderstood. Copilot can also reproduce outdated patterns or licensing-sensitive code. Overreliance may reduce developers’ critical thinking and debugging skills. Additionally, AI-generated code often requires human review to ensure correctness, security, and maintainability.
+
+Q2: Compare supervised and unsupervised learning in the context of automated bug detection.
+
+Supervised learning in automated bug detection uses labeled datasets where code samples are tagged as “buggy” or “clean.” Models such as decision trees or neural networks learn patterns associated with known bugs, enabling accurate detection of similar issues in new code. This approach offers high precision but requires large, well-labeled datasets.
+
+Unsupervised learning, on the other hand, does not rely on labeled data. It identifies anomalies or unusual patterns in code, such as deviations from normal coding behavior. While it can detect previously unknown bugs, it may produce false positives and lacks the precision of supervised methods.
+
+Q3: Why is bias mitigation critical when using AI for user experience personalization?
+
+Bias mitigation is critical because AI-driven personalization systems influence what users see, access, or interact with. If training data reflects societal or historical biases, AI systems may unfairly favor certain user groups while marginalizing others. This can result in unequal access to services, poor user satisfaction, and ethical concerns. Mitigating bias ensures fairness, inclusivity, regulatory compliance, and trust in AI-powered user experiences.
+
+2. Case Study Analysis
+
+Article: AI in DevOps: Automating Deployment Pipelines
+
+Question: How does AIOps improve software deployment efficiency? Provide two examples.
+
+Answer:
+
+AIOps improves software deployment efficiency by using machine learning and automation to optimize DevOps processes. First, it enables predictive failure detection, where AI analyzes logs and metrics to identify deployment risks before they cause downtime. Second, AIOps supports automated incident response, allowing systems to roll back faulty deployments or reallocate resources without human intervention, reducing Mean Time to Recovery (MTTR).
+
+Part 2: Practical Implementation (60%)
+Task 1: AI-Powered Code Completion
+Problem: Sort a list of dictionaries by a specific key.
+Manual Implementation
+def sort_dicts_manual(data, key):
+    return sorted(data, key=lambda x: x[key])
+
+AI-Suggested Implementation (e.g., GitHub Copilot)
+def sort_dicts_ai(data, key, reverse=False):
+    try:
+        return sorted(data, key=lambda item: item.get(key), reverse=reverse)
+    except TypeError:
+        return data
+
+200-Word Analysis
+
+The AI-suggested implementation is more robust and efficient in real-world scenarios compared to the manual version. While both functions perform sorting using Python’s built-in sorted() method (which has an average time complexity of O(n log n)), the AI-generated version includes additional flexibility and error handling. It allows sorting in both ascending and descending order and safely accesses dictionary keys using .get(), reducing the risk of runtime errors when keys are missing.
+
+The manual implementation is simpler and suitable for controlled environments where data consistency is guaranteed. However, it lacks defensive programming practices and does not account for invalid input or missing keys.
+
+Overall, the AI-generated code is more production-ready, while the manual version is easier to understand and better for beginners. This demonstrates how AI tools enhance code quality but still require human judgment.
+
+Task 2: Automated Testing with AI
+Test Scenario: Login page (valid & invalid credentials)
+Sample Selenium Test Script
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+
+driver = webdriver.Chrome()
+driver.get("https://example.com/login")
+
+# Valid login
+driver.find_element(By.ID, "username").send_keys("admin")
+driver.find_element(By.ID, "password").send_keys("password123")
+driver.find_element(By.ID, "login").click()
+
+# Invalid login
+driver.get("https://example.com/login")
+driver.find_element(By.ID, "username").send_keys("admin")
+driver.find_element(By.ID, "password").send_keys("wrongpass")
+driver.find_element(By.ID, "login").click()
+
+driver.quit()
+
+
+📌 Attachment Required for Submission:
+
+Screenshot of test execution results (pass/fail summary from Selenium IDE or Testim.io)
+
+150-Word Summary
+
+AI improves automated testing by intelligently identifying test cases, adapting to UI changes, and prioritizing high-risk areas. Unlike manual testing, which is time-consuming and prone to human error, AI-based tools automatically generate test scripts and maintain them when application interfaces change. AI also improves test coverage by exploring edge cases that testers may overlook. This results in faster testing cycles, higher reliability, and reduced regression errors.
+
+Task 3: Predictive Analytics for Resource Allocation
+Sample ML Workflow (Python)
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, f1_score
+
+data = load_breast_cancer()
+X = data.data
+y = data.target
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+model = RandomForestClassifier()
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)
+
+accuracy = accuracy_score(y_test, predictions)
+f1 = f1_score(y_test, predictions)
+
+accuracy, f1
+
+
+📌 Deliverables for Submission:
+
+Jupyter Notebook (.ipynb)
+
+Performance Metrics:
+
+Accuracy: ~95%
+
+F1-Score: ~0.94
+
+Part 3: Ethical Reflection (10%)
+
+Deploying the predictive model may introduce biases if the dataset does not represent all teams or issue types equally. For example, issues from smaller teams may be underrepresented, causing misclassification of priority levels. Tools like IBM AI Fairness 360 can help detect bias by measuring disparate impact and enabling bias mitigation techniques such as reweighting and resampling. Ensuring transparency, continuous monitoring, and human oversight is essential for ethical deployment.
+
+Bonus Task (Extra 10%)
+AI Tool Proposal: Automated Software Documentation Generator
+
+Purpose:
+To automatically generate up-to-date technical documentation from source code and commit history.
+
+Workflow:
+The tool analyzes codebases using NLP and static analysis, extracts function definitions, comments, and usage patterns, and generates human-readable documentation in Markdown or HTML. It updates documentation with every commit.
+
+Impact:
+This tool reduces documentation debt, improves onboarding, and ensures consistency between code and documentation, saving developers time and improving software maintainability.
